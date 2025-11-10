@@ -1,0 +1,54 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+// Частоти англійських букв
+double english_freq[26] = {
+    8.08, 1.67, 3.18, 3.99, 12.56, 2.17, 1.80,
+    5.27, 7.24, 0.14, 0.63, 4.04, 2.60, 7.38,
+    7.47, 1.91, 0.09, 6.42, 6.59, 9.15, 2.79,
+    1.00, 1.89, 0.21, 1.65, 0.07
+};
+
+// Зсув букви
+char shift_char(char c, int shift) {
+    if (isupper(c))
+        return (c - 'A' - shift + 26) % 26 + 'A';
+    if (islower(c))
+        return (c - 'a' - shift + 26) % 26 + 'a';
+    return c;
+}
+
+// Декодування з даним зсувом
+string decode_with_shift(const string &s, int shift) {
+    string res = s;
+    for (char &c : res)
+        c = shift_char(c, shift);
+    return res;
+}
+
+// Знаходження зсуву по частоті
+int find_shift(const string &s) {
+    vector<int> count(26, 0);
+    for (char c : s) {
+        if (isalpha(c)) count[toupper(c) - 'A']++;
+    }
+    int max_idx = max_element(count.begin(), count.end()) - count.begin();
+    // Найчастіше E (індекс 4)
+    int shift = (max_idx - 4 + 26) % 26;
+    return shift;
+}
+
+int main() {
+    string line;
+    getline(cin, line);
+
+    int shift = find_shift(line);
+    string decoded = decode_with_shift(line, shift);
+
+    cout << decoded << endl;
+
+    return 0;
+}
+
+
+
